@@ -54,3 +54,43 @@ test('24: curated registry merge honors style, approval, and existing entries',t
 test('25: new handmade primitive cannot be disguised as pre-existing; imported source must match reviewed original',t=>{const r=makeApp(t);file(r,buttonFile,buttonSource);const o={id:'button',kind:'existing',source:'fixture',file:[buttonFile],license:'internal',reason:'fake existing',primitive:true};assert.throws(()=>record(r,o),/captured before/);file(r,'.webcraft/sources/original.tsx',buttonSource.replace('Add','Different'));const imported={...o,kind:'imported',source:'https://example.com/source.tsx','upstream-file':['.webcraft/sources/original.tsx'],approve:true};assert.throws(()=>record(r,imported),/must match/);file(r,'.webcraft/sources/original.tsx',buttonSource);record(r,imported);assert.equal(audit(r).status,'pass');});
 
 test('26: invalid gate config replaces stale pass report with blocked result',t=>{const r=makeApp(t);writeJSON(resolve(r,'.webcraft/gate-report.json'),{status:'pass'});file(r,paths.config,'not valid JSON');assert.equal(gate(r,{staticOnly:true}),2);const report=readJSON(resolve(r,'.webcraft/gate-report.json'));assert.equal(report.status,'incomplete');assert.equal(report.checks[0].name,'gate-configuration');});
+
+test('27: subcommand help works without an initialized project',t=>{
+  const result=run(process.execPath,[resolve(kit,'bin/webcraft.mjs'),'component','--help'],{cwd:fixture(t),capture:true});
+  assert.equal(result.code,0,result.stderr);
+  assert.match(result.stdout,/component audit/);
+  assert.deepEqual(parseArgs(['component','search','--query','-h']).options,{query:['-h']});
+});
+
+test('28: init is idempotent after a Git checkout converts managed blocks to CRLF',t=>{
+  const root=makeApp(t);
+  const files=['AGENTS.md','.gitignore','.agents/skills/webcraft/SKILL.md'];
+  const contents=files.map(rel=>readFileSync(resolve(root,rel),'utf8').replace(/\r?\n/g,'\r\n'));
+  files.forEach((rel,i)=>file(root,rel,contents[i]));
+  init(root);
+  files.forEach((rel,i)=>assert.equal(readFileSync(resolve(root,rel),'utf8'),contents[i]));
+});
+
+test('29: timed-out MCP process cannot hold a probe open by handling SIGTERM',{skip:process.platform==='win32'},async t=>{
+  const root=fixture(t);
+  const ready=resolve(root,'ready'),terminated=resolve(root,'term');
+  const server=file(root,'busy-mcp.mjs',`import {writeFileSync} from 'node:fs';
+    process.on('SIGTERM',()=>writeFileSync(${JSON.stringify(terminated)},'handled'));
+    writeFileSync(${JSON.stringify(ready)},'ready');
+    setTimeout(()=>process.exit(0),3000);
+  `);
+  const result=await probe(process.execPath,[server],root,1200);
+  assert.equal(result.reason,'MCP handshake timed out');
+  assert(existsSync(ready));
+  assert(!existsSync(terminated));
+});
+
+test('30: doctor reports an unsafe toolbox path without dropping the other checks',t=>{
+  const root=makeApp(t);
+  symlinkSync(fixture(t),resolve(root,'.webcraft/tools'),'junction');
+  const result=run(process.execPath,[resolve(kit,'bin/webcraft.mjs'),'doctor','--project',root],{capture:true});
+  assert.equal(result.code,2,result.stderr);
+  const {checks}=JSON.parse(result.stdout);
+  assert.match(checks.find(c=>c.name==='ffmpeg'&&c.status==='blocked').detail,/Symlink/);
+  assert(checks.some(c=>c.name==='codex-config'));
+});

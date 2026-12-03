@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { kit, parseArgs, projectPath, checkOptions, invariant, readJSON, run, must, version, safe, writeJSON, config } from '../lib/common.mjs';
+import { kit, parseArgs, projectPath, checkOptions, invariant, readJSON, run, must, version } from '../lib/common.mjs';
 import { init, setup, createApp, doctor, configureMCP } from '../lib/setup.mjs';
 import { search, preview, install, record, acceptChange, audit } from '../lib/components.mjs';
 import { gate, visual } from '../lib/quality.mjs';
@@ -38,9 +38,8 @@ const help=`WebCraft 0.1.0 — research, component reuse, design and code qualit
   All project-scoped commands accept --project PATH (default: current directory).
 `;
 async function main(){
-  if(process.argv.length===3&&['--help','-h'].includes(process.argv[2])){console.log(help);return 0;}
   const {positional:p,options:o}=parseArgs(process.argv.slice(2));const [cmd,sub]=p;
-  if(!cmd||['help','-h','--help'].includes(cmd)){console.log(help);return 0;}
+  if(o.help||!cmd||cmd==='help'){console.log(help);return 0;}
   if(cmd==='plan'){checkOptions(o,[]);invariant(p.length===2,'Choose a mode');const modes=readJSON(resolve(kit,'templates/modes.json'));invariant(Object.hasOwn(modes,sub),'Unknown mode');console.log(JSON.stringify({mode:sub,steps:modes[sub]},null,2));return 0;}
   if(cmd==='new'){checkOptions(o,['project']);invariant(p.length===1&&o.project,'--project PATH is required');createApp(resolve(o.project));return 0;}
   if(cmd==='publish'){
