@@ -50,6 +50,23 @@ flowchart TD
 
 Установка требует сетевого доступа к GitHub, npm и crates.io. Проверяйте источники зависимостей и запускайте инструменты в изолированном проекте.
 
+### Windows
+
+В PowerShell используйте `npm.cmd ci` и `npm.cmd run dev`, если политики запуска блокируют `npm.ps1`. Для сборки `deslop-please` через Cargo нужен совместимый C-компилятор. Для стандартного Rust MSVC установите [Visual Studio Build Tools с компонентами C++ и Windows SDK](https://rust-lang.github.io/rustup/installation/windows.html). WebCraft повторно использует рабочую закреплённую версию линтера, если она уже доступна на `PATH`, и сохраняет вывод сборки в `.webcraft/logs/deslop-install.json`.
+
+Для Windows x64 проверен вариант с Rust `gnullvm` и [llvm-mingw UCRT x86_64](https://github.com/mstorsjo/llvm-mingw/releases). Распакуйте llvm-mingw, подставьте путь к его каталогу `bin` и один раз соберите линтер. Каталог `%USERPROFILE%\.cargo\bin` должен быть на `PATH`.
+
+```powershell
+rustup toolchain install stable-x86_64-pc-windows-gnullvm --profile minimal --component rust-mingw
+$llvmBin = 'C:\tools\llvm-mingw-ucrt-x86_64\bin'
+$compiler = Join-Path $llvmBin 'x86_64-w64-mingw32-clang.exe'
+$env:CC_x86_64_pc_windows_gnullvm = $compiler
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER = $compiler
+$env:AR_x86_64_pc_windows_gnullvm = Join-Path $llvmBin 'llvm-ar.exe'
+cargo +stable-x86_64-pc-windows-gnullvm install --locked --force --version 0.2.0 deslop-please
+deslop-please --version
+```
+
 ### 1. Создать новый сайт
 
 В терминале Windows (PowerShell), macOS или Linux:
@@ -65,11 +82,11 @@ node .webcraft/runtime/bin/webcraft.mjs doctor
 node .webcraft/runtime/bin/webcraft.mjs mcp-check
 ```
 
-`new` создаёт приложение из закреплённой ревизии Website Cloner: Next.js, React, TypeScript, Tailwind CSS и shadcn/ui. Исходный Git remote не наследуется.
+`new` создаёт приложение из закреплённой ревизии Website Cloner: Next.js, React, TypeScript, Tailwind CSS и shadcn/ui. Новый локальный Git-репозиторий создаётся без upstream remote. WebCraft регистрирует входящий в шаблон `Button` с исходной ревизией и хешем, чтобы компонентный аудит работал сразу.
 
 `setup` устанавливает Skills, локальный toolbox с Awwwards и shadcn, Playwright/Chromium и архитектурный линтер. MCP настраивается в `.codex/config.toml` приложения без замены чужих серверов. При конфликте сохраняется отдельный фрагмент для ручного слияния.
 
-`doctor` проверяет наличие инструментов, а `mcp-check` выполняет MCP `initialize` и `tools/list`. Это проверка подключения, не каждого удалённого метода.
+`doctor` проверяет наличие инструментов, включая локальный FFmpeg для Unslop. GitHub CLI (`gh`) нужен для команды публикации toolkit. `mcp-check` выполняет MCP `initialize` и `tools/list`. Это проверка подключения, не каждого удалённого метода.
 
 ### 2. Запустить Codex
 
@@ -141,9 +158,9 @@ node bin/webcraft.mjs plan polish
 Пример работы в корне приложения:
 
 ```bash
-node .webcraft/runtime/bin/webcraft.mjs component search --id button --query button
-node .webcraft/runtime/bin/webcraft.mjs component preview --id button --item button
-node .webcraft/runtime/bin/webcraft.mjs component install --id button --item button --file src/components/ui/button.tsx --license MIT --reason "Shared action primitive" --primitive --approve
+node .webcraft/runtime/bin/webcraft.mjs component search --id card --query card
+node .webcraft/runtime/bin/webcraft.mjs component preview --id card --item card
+node .webcraft/runtime/bin/webcraft.mjs component install --id card --item card --file src/components/ui/card.tsx --license MIT --reason "Shared content container" --primitive --approve
 node .webcraft/runtime/bin/webcraft.mjs component audit
 ```
 
