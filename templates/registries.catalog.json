@@ -1,0 +1,14 @@
+{
+  "reviewed": "2026-12-03",
+  "sources": [
+    {"id":"shadcn","name":"@shadcn","kind":"builtin","docs":"https://ui.shadcn.com/docs/mcp","note":"Default registry; correct project primitive base and style."},
+    {"id":"magic-ui","name":"@magicui","kind":"registry","url":"https://magicui.design/r/{name}.json","docs":"https://magicui.design/docs/mcp","note":"Check individual component dependencies and terms."},
+    {"id":"aceternity","name":"@aceternity","kind":"registry","url":"https://ui.aceternity.com/registry/{name}.json","docs":"https://ui.aceternity.com/installation","note":"Free items and licensed Pro items; no authentication or paid actions automatically."},
+    {"id":"react-bits","name":"@react-bits","kind":"registry","url":"https://reactbits.dev/r/{name}.json","docs":"https://github.com/DavidHDev/react-bits#installation","note":"Select actual TS-TW or other flavor; item names are case-sensitive. Pro is separate."},
+    {"id":"tailark","name":"@tailark-oss","kind":"registry","baseURL":"https://oss.tailark.com/r/{name}.json","radixURL":"https://oss.tailark.com/r/radix/{name}.json","docs":"https://tailark.com/docs","note":"OSS only; selects Base UI or Radix according to existing style. Paid Quartz not enabled."},
+    {"id":"shadcnblocks","name":"@shadcnblocks","kind":"registry","url":"https://www.shadcnblocks.com/r/{style}/{name}","docs":"https://www.shadcnblocks.com/docs/primitive-libraries/overview","note":"Free and paid items; API key required for gated items. Check license and style before installing."},
+    {"id":"motion-primitives","name":"@motion-primitives","kind":"registry","url":"https://motion-primitives.com/c/{name}.json","docs":"https://motion-primitives.com/docs/in-view","note":"Official item URL documented; search index coverage must be verified. Use source page if listing unavailable."},
+    {"id":"origin-ui","kind":"manual-source","docs":"https://github.com/shadcn/originui","note":"Read actual repository/demo code and license. Do not mix primitive styles blindly; no verified automatic namespace configured."},
+    {"id":"21st-dev","kind":"manual-source","docs":"https://github.com/21st-dev/skill/blob/main/skills/21st-cli-use/SKILL.md","note":"Use official 21st search/get and preview; public items have per-author shadcn URLs. Review each and import manually, then record source. No AI generation or purchase automatically."}
+  ]
+}

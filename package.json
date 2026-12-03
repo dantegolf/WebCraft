@@ -1,0 +1,22 @@
+{
+  "name": "webcraft-workflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Component-first Codex workflow for researched, reproducible web interfaces",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "webcraft": "bin/webcraft.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --test tests/*.test.mjs && node bin/webcraft.mjs plan original-design",
+    "doctor": "node bin/webcraft.mjs doctor"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

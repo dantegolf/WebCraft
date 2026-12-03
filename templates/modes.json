@@ -1,0 +1,5 @@
+{
+  "original-design": ["preflight", "references", "inspect", "component-plan", "build", "visual-polish", "architecture", "verification", "handoff"],
+  "exact-clone": ["preflight", "rights", "inspect", "component-plan", "build", "reference-compare", "visual-audit-only", "architecture", "verification", "handoff"],
+  "polish": ["preflight", "baseline", "visual-audit", "component-plan", "visual-polish", "architecture", "verification", "handoff"]
+}

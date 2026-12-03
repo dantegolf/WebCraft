@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "mode": "original-design",
+  "sourceRoots": [
+    "src",
+    "app",
+    "components",
+    "pages"
+  ],
+  "primitiveRoots": [
+    "src/components/ui",
+    "components/ui"
+  ],
+  "rawTags": [
+    "button",
+    "input",
+    "select",
+    "textarea",
+    "dialog"
+  ],
+  "rawExceptions": [],
+  "registries": [],
+  "architecture": {
+    "required": true,
+    "allowFile": null
+  },
+  "quality": {
+    "requiredScripts": [
+      "lint",
+      "typecheck",
+      "build"
+    ],
+    "optionalScripts": [
+      "test",
+      "build-storybook"
+    ]
+  },
+  "visual": {
+    "baseURL": "http://127.0.0.1:3000",
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "routes": [
+      {
+        "id": "home",
+        "path": "/",
+        "readySelector": "body",
+        "steps": [],
+        "assertVisible": [],
+        "mask": [],
+        "snapshot": true
+      }
+    ],
+    "maxDiffPixelRatio": 0.005
+  },
+  "requiredUsages": []
+}
